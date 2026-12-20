@@ -41,6 +41,8 @@ def insertion_sort(arr):
 
 
 def merge_sort(arr):
+    arr = arr.copy()
+
     if len(arr) <= 1:
         return arr
 
@@ -68,6 +70,8 @@ def merge_sort(arr):
 
 
 def quick_sort(arr):
+    arr = arr.copy()
+
     if len(arr) <= 1:
         return arr
 
