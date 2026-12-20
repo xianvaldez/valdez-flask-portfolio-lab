@@ -1,25 +1,107 @@
 {% extends "base.html" %}
-{% block title %}Triangle Area - My Portfolio{% endblock %}
+{% block title %}Triangle Area - XIAN.DEV{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h1>Area of a Triangle</h1>
-    <div class="form-card">
-        <form method="POST">
-            <label for="base">Base:</label>
-            <input type="number" step="any" min="0" name="base" id="base" required>
+<div class="container calculator-page">
 
-            <label for="height">Height:</label>
-            <input type="number" step="any" min="0" name="height" id="height" required>
-
-            <button class="btn" type="submit">Calculate Area</button>
-        </form>
-
-        {% if result is not none %}
-        <div class="result">
-            <strong>Area:</strong> {{ result }} square units
-        </div>
-        {% endif %}
+    <div class="calculator-heading">
+        <p class="calculator-eyebrow">MATHEMATICAL CALCULATOR / 02</p>
+        <h1>Area of a <span>Triangle.</span></h1>
+        <p class="calculator-description">
+            Calculate the area of a triangle using its base and height.
+            Explore a fundamental concept in geometry.
+        </p>
     </div>
+
+    <div class="calculator-layout">
+
+        <div class="calculator-info">
+            <div class="calculator-icon">△</div>
+            <p class="calculator-label">GEOMETRY</p>
+            <h2>Triangle Area</h2>
+            <p>
+                The area of a triangle is the space enclosed by
+                its three sides. It is determined by its base
+                and perpendicular height.
+            </p>
+
+            <div class="formula-panel">
+                <span class="formula-label">FORMULA</span>
+                <div class="formula">A = ½bh</div>
+                <p>A = Area</p>
+                <p>b = Base</p>
+                <p>h = Height</p>
+            </div>
+        </div>
+
+        <div class="calculator-card">
+            <div class="calculator-card-heading">
+                <div>
+                    <p class="calculator-label">INPUT VALUES</p>
+                    <h2>Calculate Area</h2>
+                </div>
+                <span class="calculator-number">02</span>
+            </div>
+
+            <form method="POST" class="calculator-form">
+
+                <label for="base">Base</label>
+                <div class="calculator-input-wrapper">
+                    <input
+                        type="number"
+                        step="any"
+                        min="0"
+                        name="base"
+                        id="base"
+                        placeholder="Enter triangle base"
+                        required
+                    >
+                    <span>units</span>
+                </div>
+
+                <label for="height" style="margin-top: 22px;">Height</label>
+                <div class="calculator-input-wrapper">
+                    <input
+                        type="number"
+                        step="any"
+                        min="0"
+                        name="height"
+                        id="height"
+                        placeholder="Enter triangle height"
+                        required
+                    >
+                    <span>units</span>
+                </div>
+
+                <button class="calculator-button" type="submit">
+                    Calculate Area <span>↗</span>
+                </button>
+            </form>
+
+            {% if result is not none %}
+            <div class="calculator-result">
+                <p class="calculator-label">CALCULATION RESULT</p>
+                <span class="result-heading">Area</span>
+                <div class="result-number">{{ result }}</div>
+                <p class="result-unit">square units</p>
+            </div>
+            {% else %}
+            <div class="calculator-placeholder">
+                <span>∑</span>
+                <p>Your calculated area will appear here.</p>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="calculator-closing">
+        <p>LEARN. CALCULATE. DISCOVER.</p>
+    </div>
+
 </div>
+{% endblock %}
+
+{% block footer_message %}
+"The journey is the destination."
 {% endblock %}
