@@ -1,52 +1,139 @@
 {% extends "base.html" %}
-{% block title %}Linked List - My Portfolio{% endblock %}
+{% block title %}Linked List - XIAN.DEV{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h1>Linked List</h1>
-    <p>Use the controls below to add nodes to the linked list.</p>
+<div class="container calculator-page linked-list-page">
 
-    <div class="form-card">
-        <label for="data">Node Value:</label>
-        <input type="text" id="data" placeholder="Enter a value">
-
-        <label for="position">Insert Position:</label>
-        <select id="position">
-            <option value="beginning">Beginning</option>
-            <option value="end">End</option>
-        </select>
-
-        <button class="btn" onclick="insertNode()">Insert Node</button>
-        <button class="btn" onclick="clearList()">Clear List</button>
-
-        <div id="message" class="result" style="display:none;"></div>
+    <div class="calculator-heading">
+        <p class="calculator-eyebrow">DATA STRUCTURES / 01</p>
+        <h1>Singly <span>Linked List.</span></h1>
+        <p class="calculator-description">
+            Explore how nodes connect through references.
+            Insert values at the beginning or end and visualize
+            how the linked list changes.
+        </p>
     </div>
 
-    <div class="card" style="margin-top:25px;">
-        <h2>Current Linked List</h2>
-        <div id="list" class="list-display"></div>
+    <div class="linked-list-layout">
+
+        <div class="calculator-card linked-list-controls">
+            <div class="calculator-card-heading">
+                <div>
+                    <p class="calculator-label">NODE MANAGEMENT</p>
+                    <h2>List Operations</h2>
+                </div>
+                <span class="calculator-number">01</span>
+            </div>
+
+            <div class="calculator-form">
+                <label for="data">Node Value</label>
+                <div class="calculator-input-wrapper">
+                    <input
+                        type="text"
+                        id="data"
+                        placeholder="Enter a node value"
+                    >
+                </div>
+
+                <label for="position" style="margin-top: 22px;">
+                    Insert Position
+                </label>
+                <select id="position" class="linked-list-select">
+                    <option value="beginning">Beginning</option>
+                    <option value="end">End</option>
+                </select>
+
+                <button class="calculator-button" onclick="insertNode()">
+                    Insert Node <span>↗</span>
+                </button>
+
+                <button class="linked-list-clear" onclick="clearList()">
+                    Clear List <span>×</span>
+                </button>
+            </div>
+
+            <div id="message" class="linked-list-message" style="display:none;"></div>
+        </div>
+
+        <div class="calculator-card linked-list-visual">
+            <div class="calculator-card-heading">
+                <div>
+                    <p class="calculator-label">VISUAL REPRESENTATION</p>
+                    <h2>Current Linked List</h2>
+                </div>
+                <span class="calculator-number">02</span>
+            </div>
+
+            <div class="linked-list-status">
+                <span class="status-indicator"></span>
+                <span>LIVE STRUCTURE</span>
+            </div>
+
+            <div class="linked-list-display">
+                <div id="list" class="list-display"></div>
+            </div>
+
+            <div class="linked-list-legend">
+                <span><i class="legend-node"></i> Node</span>
+                <span><i class="legend-arrow">→</i> Next Reference</span>
+            </div>
+        </div>
+
     </div>
+
+    <div class="linked-list-info">
+        <div>
+            <span class="calculator-label">HOW IT WORKS</span>
+            <h2>Understanding the Structure</h2>
+        </div>
+
+        <div class="linked-list-info-grid">
+            <div>
+                <span class="info-number">01</span>
+                <h3>Node</h3>
+                <p>Stores a value and a reference to the next node.</p>
+            </div>
+
+            <div>
+                <span class="info-number">02</span>
+                <h3>Head</h3>
+                <p>Points to the first node in the linked list.</p>
+            </div>
+
+            <div>
+                <span class="info-number">03</span>
+                <h3>Next</h3>
+                <p>Connects one node to the following node.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="calculator-closing">
+        <p>LEARN. CONNECT. DISCOVER.</p>
+    </div>
+
 </div>
 
+<script type="application/json" id="linked-list-data">{{ values | tojson }}</script>
 <script>
-let values = {{ values | tojson }};
+let linkedListValues = JSON.parse(document.getElementById("linked-list-data").textContent);
 
 function displayList() {
     const list = document.getElementById("list");
     list.innerHTML = "";
 
-    if (values.length === 0) {
-        list.innerHTML = "<p>The linked list is empty.</p>";
+    if (linkedListValues.length === 0) {
+        list.innerHTML = '<p class="empty-list">The linked list is empty.</p>';
         return;
     }
 
-    values.forEach((value, index) => {
+    linkedListValues.forEach((value, index) => {
         const node = document.createElement("div");
         node.className = "node";
         node.textContent = value;
         list.appendChild(node);
 
-        if (index < values.length - 1) {
+        if (index < linkedListValues.length - 1) {
             const arrow = document.createElement("div");
             arrow.className = "arrow";
             arrow.textContent = "→";
@@ -72,7 +159,7 @@ function insertNode() {
     .then(response => response.json())
     .then(result => {
         if (result.success) {
-            values = result.values;
+            linkedListValues = result.values;
             document.getElementById("data").value = "";
             showMessage("Node inserted successfully.");
             displayList();
@@ -88,7 +175,7 @@ function clearList() {
     })
     .then(response => response.json())
     .then(result => {
-        values = result.values;
+        linkedListValues = result.values;
         showMessage("Linked list cleared.");
         displayList();
     });
@@ -102,4 +189,8 @@ function showMessage(message) {
 
 displayList();
 </script>
+{% endblock %}
+
+{% block footer_message %}
+"The journey is the destination."
 {% endblock %}
