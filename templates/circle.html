@@ -1,21 +1,91 @@
 {% extends "base.html" %}
-{% block title %}Circle Area - My Portfolio{% endblock %}
+{% block title %}Circle Area - XIAN.DEV{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h1>Area of a Circle</h1>
-    <div class="form-card">
-        <form method="POST">
-            <label for="radius">Radius:</label>
-            <input type="number" step="any" min="0" name="radius" id="radius" required>
-            <button class="btn" type="submit">Calculate Area</button>
-        </form>
+<div class="container calculator-page">
 
-        {% if result is not none %}
-        <div class="result">
-            <strong>Area:</strong> {{ result }} square units
-        </div>
-        {% endif %}
+    <div class="calculator-heading">
+        <p class="calculator-eyebrow">MATHEMATICAL CALCULATOR / 01</p>
+        <h1>Area of a <span>Circle.</span></h1>
+        <p class="calculator-description">
+            Calculate the area of a circle by entering its radius.
+            A simple application of geometry and mathematical principles.
+        </p>
     </div>
+
+    <div class="calculator-layout">
+
+        <div class="calculator-info">
+            <div class="calculator-icon">◯</div>
+            <p class="calculator-label">GEOMETRY</p>
+            <h2>Circle Area</h2>
+            <p>
+                The area of a circle is the total space enclosed
+                within its circumference.
+            </p>
+
+            <div class="formula-panel">
+                <span class="formula-label">FORMULA</span>
+                <div class="formula">A = πr²</div>
+                <p>A = Area</p>
+                <p>r = Radius</p>
+                <p>π ≈ 3.14159</p>
+            </div>
+        </div>
+
+        <div class="calculator-card">
+            <div class="calculator-card-heading">
+                <div>
+                    <p class="calculator-label">INPUT VALUES</p>
+                    <h2>Calculate Area</h2>
+                </div>
+                <span class="calculator-number">01</span>
+            </div>
+
+            <form method="POST" class="calculator-form">
+                <label for="radius">Radius</label>
+                <div class="calculator-input-wrapper">
+                    <input
+                        type="number"
+                        step="any"
+                        min="0"
+                        name="radius"
+                        id="radius"
+                        placeholder="Enter circle radius"
+                        required
+                    >
+                    <span>units</span>
+                </div>
+
+                <button class="calculator-button" type="submit">
+                    Calculate Area <span>↗</span>
+                </button>
+            </form>
+
+            {% if result is not none %}
+            <div class="calculator-result">
+                <p class="calculator-label">CALCULATION RESULT</p>
+                <span class="result-heading">Area</span>
+                <div class="result-number">{{ result }}</div>
+                <p class="result-unit">square units</p>
+            </div>
+            {% else %}
+            <div class="calculator-placeholder">
+                <span>∑</span>
+                <p>Your calculated area will appear here.</p>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="calculator-closing">
+        <p>LEARN. CALCULATE. DISCOVER.</p>
+    </div>
+
 </div>
+{% endblock %}
+
+{% block footer_message %}
+"The journey is the destination."
 {% endblock %}
