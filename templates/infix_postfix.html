@@ -1,56 +1,174 @@
 {% extends "base.html" %}
-{% block title %}Infix to Postfix - My Portfolio{% endblock %}
+{% block title %}Infix to Postfix - XIAN.DEV{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h1>Infix to Postfix Converter</h1>
+<div class="container calculator-page infix-page">
 
-    <p>
-        Convert infix expressions into postfix notation
-        using a stack.
-    </p>
-
-    <div class="card">
-        <form method="POST">
-            <label for="expression">Enter an infix expression:</label>
-
-            <input
-                type="text"
-                id="expression"
-                name="expression"
-                value="{{ expression }}"
-                placeholder="Example: A+B*C"
-                required
-            >
-
-            <button class="btn" type="submit">Convert</button>
-        </form>
-
-        {% if result is not none %}
-        <div class="result">
-            <strong>Infix:</strong> {{ expression }}
-            <br>
-            <strong>Postfix:</strong> {{ result }}
-        </div>
-        {% endif %}
-
-        {% if error %}
-        <div class="result">
-            <strong>Error:</strong> {{ error }}
-        </div>
-        {% endif %}
+    <div class="calculator-heading">
+        <p class="calculator-eyebrow">DATA STRUCTURES / 03</p>
+        <h1>Infix to <span>Postfix.</span></h1>
+        <p class="calculator-description">
+            Convert mathematical expressions from infix notation
+            into postfix notation using the stack data structure.
+        </p>
     </div>
 
-    <div class="card">
-        <h2>Examples</h2>
-        <p>A + B → A B +</p>
-        <p>A + B * C → A B C * +</p>
-        <p>(A + B) * C → A B + C *</p>
-        <p>A * B + C → A B * C +</p>
+    <div class="infix-layout">
+
+        <div class="calculator-card infix-converter">
+            <div class="calculator-card-heading">
+                <div>
+                    <p class="calculator-label">EXPRESSION CONVERTER</p>
+                    <h2>Convert Expression</h2>
+                </div>
+                <span class="calculator-number">01</span>
+            </div>
+
+            <form method="POST" class="calculator-form">
+
+                <label for="expression">Infix Expression</label>
+
+                <div class="calculator-input-wrapper">
+                    <input
+                        type="text"
+                        id="expression"
+                        name="expression"
+                        value="{{ expression }}"
+                        placeholder="Example: A+B*C"
+                        required
+                    >
+                </div>
+
+                <p class="infix-input-hint">
+                    Use operators such as +, -, *, /, and parentheses.
+                </p>
+
+                <button class="calculator-button" type="submit">
+                    Convert to Postfix <span>↗</span>
+                </button>
+            </form>
+
+            {% if result is not none %}
+            <div class="infix-result">
+                <p class="calculator-label">CONVERSION RESULT</p>
+
+                <div class="infix-result-group">
+                    <span>INFIX NOTATION</span>
+                    <div class="infix-result-value">{{ expression }}</div>
+                </div>
+
+                <div class="infix-result-arrow">↓</div>
+
+                <div class="infix-result-group postfix-result">
+                    <span>POSTFIX NOTATION</span>
+                    <div class="infix-result-value">{{ result }}</div>
+                </div>
+            </div>
+            {% elif error %}
+            <div class="infix-error">
+                <p class="calculator-label">CONVERSION ERROR</p>
+                <p>{{ error }}</p>
+            </div>
+            {% else %}
+            <div class="calculator-placeholder">
+                <span>ƒ(x)</span>
+                <p>Your converted expression will appear here.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="calculator-card infix-reference">
+            <div class="calculator-card-heading">
+                <div>
+                    <p class="calculator-label">REFERENCE GUIDE</p>
+                    <h2>Operator Priority</h2>
+                </div>
+                <span class="calculator-number">02</span>
+            </div>
+
+            <div class="operator-list">
+                <div class="operator-row">
+                    <span class="operator-symbol">^</span>
+                    <div>
+                        <strong>Exponentiation</strong>
+                        <p>Highest precedence</p>
+                    </div>
+                    <span class="operator-priority">01</span>
+                </div>
+
+                <div class="operator-row">
+                    <span class="operator-symbol">* /</span>
+                    <div>
+                        <strong>Multiplication / Division</strong>
+                        <p>Medium precedence</p>
+                    </div>
+                    <span class="operator-priority">02</span>
+                </div>
+
+                <div class="operator-row">
+                    <span class="operator-symbol">+ −</span>
+                    <div>
+                        <strong>Addition / Subtraction</strong>
+                        <p>Lowest precedence</p>
+                    </div>
+                    <span class="operator-priority">03</span>
+                </div>
+            </div>
+
+            <div class="infix-note">
+                <span class="calculator-label">DID YOU KNOW?</span>
+                <p>
+                    Postfix notation places operators after their operands,
+                    eliminating the need for parentheses to define operation order.
+                </p>
+            </div>
+        </div>
+
     </div>
 
-    <a class="btn" href="{{ url_for('works') }}">
-        Back to Programming Works
-    </a>
+    <div class="infix-examples">
+        <div class="infix-examples-heading">
+            <div>
+                <p class="calculator-label">QUICK REFERENCE</p>
+                <h2>Conversion Examples</h2>
+            </div>
+            <span class="calculator-number">03</span>
+        </div>
+
+        <div class="infix-example-grid">
+            <div class="infix-example">
+                <span>EXAMPLE 01</span>
+                <p>A + B</p>
+                <div> A B + </div>
+            </div>
+
+            <div class="infix-example">
+                <span>EXAMPLE 02</span>
+                <p>A + B * C</p>
+                <div>A B C * +</div>
+            </div>
+
+            <div class="infix-example">
+                <span>EXAMPLE 03</span>
+                <p>(A + B) * C</p>
+                <div>A B + C *</div>
+            </div>
+
+            <div class="infix-example">
+                <span>EXAMPLE 04</span>
+                <p>A * B + C</p>
+                <div>A B * C +</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="calculator-closing">
+        <p>LEARN. CONVERT. DISCOVER.</p>
+    </div>
+
 </div>
+{% endblock %}
+
+{% block footer_message %}
+"The journey is the destination."
 {% endblock %}
