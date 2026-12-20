@@ -1,89 +1,190 @@
 {% extends "base.html" %}
-{% block title %}Sorting Algorithms - My Portfolio{% endblock %}
+
+{% block title %}Sorting Algorithms - XIAN.DEV{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h1>Sorting Algorithms</h1>
-    <p>Explore five sorting algorithms using numerical values.</p>
 
-    <div class="card">
-        <h2>Sort Numbers</h2>
+<link rel="stylesheet" href="{{ url_for('static', filename='sorting/css/style.css') }}">
 
-        <form method="POST">
-            <label>Enter numbers separated by commas:</label>
-            <input
-                type="text"
-                name="numbers"
-                placeholder="Example: 64, 25, 12, 22, 11"
-                required
-            >
+<div class="container sorting-page">
 
-            <label>Select Sorting Algorithm:</label>
-            <select name="algorithm" required>
-                <option value="">Choose an algorithm</option>
-                <option value="bubble"
-                    {% if selected_algorithm == 'bubble' %}selected{% endif %}>
-                    Bubble Sort
-                </option>
-                <option value="selection"
-                    {% if selected_algorithm == 'selection' %}selected{% endif %}>
-                    Selection Sort
-                </option>
-                <option value="insertion"
-                    {% if selected_algorithm == 'insertion' %}selected{% endif %}>
-                    Insertion Sort
-                </option>
-                <option value="merge"
-                    {% if selected_algorithm == 'merge' %}selected{% endif %}>
-                    Merge Sort
-                </option>
-                <option value="quick"
-                    {% if selected_algorithm == 'quick' %}selected{% endif %}>
-                    Quick Sort
-                </option>
-            </select>
-
-            <button class="btn" type="submit">Sort Numbers</button>
-        </form>
-
-        {% if error %}
-            <div class="result">
-                <strong>Error:</strong> {{ error }}
-            </div>
-        {% endif %}
-
-        {% if result is not none %}
-            <div class="result">
-                <h3>Original Numbers</h3>
-                <p>{{ original | join(', ') }}</p>
-
-                <h3>Sorted Numbers</h3>
-                <p>{{ result | join(', ') }}</p>
-            </div>
-        {% endif %}
+    <!-- PAGE HEADING -->
+    <div class="sorting-heading">
+        <p class="sorting-eyebrow">ALGORITHMS / 05</p>
+        <h1>Sorting <span>Visualizer.</span></h1>
+        <p>
+            Enter your own numbers and explore how different
+            sorting algorithms organize data through visualization.
+        </p>
     </div>
 
-    <div class="card">
-        <h2>Available Algorithms</h2>
+    <!-- SORTING VISUALIZER -->
+    <div class="sorting-visualizer">
 
-        <h3>1. Bubble Sort</h3>
-        <p>Compares adjacent elements and swaps them if they are in the wrong order.</p>
+        <div class="sorting-section-heading">
+            <div>
+                <p class="sorting-label">INTERACTIVE TOOL</p>
+                <h2>Sorting Visualizer</h2>
+            </div>
+            <span class="sorting-index">01 / 02</span>
+        </div>
 
-        <h3>2. Selection Sort</h3>
-        <p>Finds the smallest element and places it in its correct position.</p>
+        <!-- INPUT CONTROLS -->
+        <div class="array-inputs">
 
-        <h3>3. Insertion Sort</h3>
-        <p>Builds a sorted list by inserting each element into its proper position.</p>
+            <div class="control-group">
+                <label for="a_size">ARRAY VALUES</label>
+                <input
+                    type="text"
+                    id="a_size"
+                    placeholder="Example: 64, 25, 12, 22, 11"
+                    value="64, 25, 12, 22, 11"
+                    autocomplete="off"
+                >
+                <span class="control-hint">
+                    Separate each number with a comma.
+                </span>
+            </div>
 
-        <h3>4. Merge Sort</h3>
-        <p>Divides the list into smaller parts, sorts them, and merges them together.</p>
+            <div class="control-group">
+                <label for="a_speed">ANIMATION SPEED</label>
+                <select id="a_speed">
+                    <option value="1">1 - Slowest</option>
+                    <option value="2">2 - Slow</option>
+                    <option value="3">3 - Normal</option>
+                    <option value="4" selected>4 - Fast</option>
+                    <option value="5">5 - Fastest</option>
+                </select>
+                <span class="control-hint">
+                    Choose how quickly the animation runs.
+                </span>
+            </div>
 
-        <h3>5. Quick Sort</h3>
-        <p>Uses a pivot to divide elements into smaller and larger groups, then sorts them recursively.</p>
+        </div>
+
+        <p id="input_error" class="input-error"></p>
+
+        <!-- SORTING ALGORITHMS -->
+        <div class="sorting-algorithm-controls">
+            <div class="sorting-controls-heading">
+                <p class="sorting-label">SELECT AN ALGORITHM</p>
+                <span>CHOOSE ONE TO BEGIN</span>
+            </div>
+
+            <div class="header_right">
+                <div class="algos">
+                    <button type="button" class="butt_unselected">Bubble</button>
+                    <button type="button" class="butt_unselected">Selection</button>
+                    <button type="button" class="butt_unselected">Insertion</button>
+                    <button type="button" class="butt_unselected">Merge</button>
+                    <button type="button" class="butt_unselected">Quick</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISUALIZATION GRAPH -->
+        <div class="sorting-graph-section">
+            <div class="sorting-graph-heading">
+                <p class="sorting-label">LIVE VISUALIZATION</p>
+                <span>ARRAY REPRESENTATION</span>
+            </div>
+
+            <div class="graph-wrapper">
+                <div id="array_container"></div>
+            </div>
+
+            <p class="graph-caption">
+                The bars represent the values in your array.
+                Watch how their positions change during sorting.
+            </p>
+        </div>
+
     </div>
 
-    <a class="btn" href="{{ url_for('works') }}">
-        Back to Programming Works
-    </a>
+    <!-- ALGORITHM DESCRIPTIONS -->
+    <div class="algorithm-descriptions">
+
+        <div class="sorting-section-heading">
+            <div>
+                <p class="sorting-label">ALGORITHM REFERENCE</p>
+                <h2>Available Algorithms</h2>
+            </div>
+            <span class="sorting-index">02 / 02</span>
+        </div>
+
+        <div class="algorithm-grid">
+
+            <div class="algorithm-item">
+                <span class="algorithm-number">01</span>
+                <h3>Bubble Sort</h3>
+                <p>
+                    Compares adjacent elements and swaps them
+                    if they are in the wrong order.
+                </p>
+                <span class="algorithm-category">COMPARISON SORT</span>
+            </div>
+
+            <div class="algorithm-item">
+                <span class="algorithm-number">02</span>
+                <h3>Selection Sort</h3>
+                <p>
+                    Finds the smallest element and places it
+                    in its correct position.
+                </p>
+                <span class="algorithm-category">COMPARISON SORT</span>
+            </div>
+
+            <div class="algorithm-item">
+                <span class="algorithm-number">03</span>
+                <h3>Insertion Sort</h3>
+                <p>
+                    Builds a sorted list by inserting each
+                    element into its proper position.
+                </p>
+                <span class="algorithm-category">INSERTION SORT</span>
+            </div>
+
+            <div class="algorithm-item">
+                <span class="algorithm-number">04</span>
+                <h3>Merge Sort</h3>
+                <p>
+                    Divides the list into smaller parts,
+                    sorts them, and merges them together.
+                </p>
+                <span class="algorithm-category">DIVIDE AND CONQUER</span>
+            </div>
+
+            <div class="algorithm-item">
+                <span class="algorithm-number">05</span>
+                <h3>Quick Sort</h3>
+                <p>
+                    Uses a pivot to divide elements into
+                    smaller and larger groups, then sorts recursively.
+                </p>
+                <span class="algorithm-category">DIVIDE AND CONQUER</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="sorting-closing">
+        <p>ORDER. PROCESS. PROGRESS.</p>
+    </div>
+
 </div>
+
+<!-- SORTING SCRIPTS -->
+<script src="{{ url_for('static', filename='sorting/scripts/main.js') }}"></script>
+<script src="{{ url_for('static', filename='sorting/scripts/visualizations.js') }}"></script>
+<script src="{{ url_for('static', filename='sorting/scripts/bubble_sort.js') }}"></script>
+<script src="{{ url_for('static', filename='sorting/scripts/selection_sort.js') }}"></script>
+<script src="{{ url_for('static', filename='sorting/scripts/insertion_sort.js') }}"></script>
+<script src="{{ url_for('static', filename='sorting/scripts/merge_sort.js') }}"></script>
+<script src="{{ url_for('static', filename='sorting/scripts/quick_sort.js') }}"></script>
+
+{% endblock %}
+
+{% block footer_message %}
+"The journey is the destination."
 {% endblock %}
