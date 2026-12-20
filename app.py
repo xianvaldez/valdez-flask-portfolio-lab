@@ -4,6 +4,7 @@ from linked_list import LinkedList
 from stack import Stack
 from queue_deque import Queue, Deque
 from infix_to_postfix import infix_to_postfix
+from binary_tree import Node, BinaryTree
 
 from sorting_algorithms import (
     bubble_sort,
@@ -23,6 +24,7 @@ linked_list = LinkedList()
 stack = Stack()
 queue = Queue()
 deque_list = Deque()
+binary_tree = BinaryTree()
 
 
 @app.route('/')
@@ -53,9 +55,12 @@ def acircle():
     if request.method == 'POST':
         try:
             radius = float(request.form.get('radius', ''))
+
             if radius < 0:
                 raise ValueError
+
             result = area_of_circle(radius)
+
         except ValueError:
             result = "Invalid radius."
 
@@ -82,6 +87,7 @@ def atriangle():
     return render_template('triangle.html', result=result)
 
 
+# LINKED LIST
 @app.route('/works/linked-list')
 def linked_list_page():
     return render_template(
@@ -127,6 +133,7 @@ def linked_list_clear():
     })
 
 
+# STACK
 @app.route('/works/stack')
 def stack_page():
     return render_template(
@@ -152,6 +159,7 @@ def stack_pop():
     return redirect(url_for('stack_page'))
 
 
+# INFIX TO POSTFIX
 @app.route('/works/infix-to-postfix', methods=['GET', 'POST'])
 def infix_postfix_page():
     expression = ''
@@ -177,7 +185,7 @@ def infix_postfix_page():
     )
 
 
-# Queue and Deque
+# QUEUE AND DEQUE
 @app.route('/works/queue-deque')
 def queue_deque_page():
     return render_template(
@@ -236,6 +244,181 @@ def deque_remove_rear():
     return redirect(url_for('queue_deque_page'))
 
 
+# BINARY TREE
+def binary_tree_to_dict(node):
+    """Convert the binary tree into a dictionary for display."""
+    if node is None:
+        return None
+
+    return {
+        'value': node.value,
+        'left': binary_tree_to_dict(node.left),
+        'right': binary_tree_to_dict(node.right)
+    }
+
+
+@app.route('/works/binary-tree')
+def binary_tree_page():
+    return render_template(
+        'binary_tree.html',
+        tree=binary_tree_to_dict(binary_tree.root)
+    )
+
+
+@app.route('/works/binary-tree/root', methods=['POST'])
+def binary_tree_set_root():
+    value = request.form.get('value', '').strip()
+
+    if not value:
+        return jsonify({
+            'success': False,
+            'message': 'Please enter a root value.'
+        })
+
+    binary_tree.root = Node(value)
+
+    return jsonify({
+        'success': True,
+        'tree': binary_tree_to_dict(binary_tree.root)
+    })
+
+
+@app.route('/works/binary-tree/insert', methods=['POST'])
+def binary_tree_insert():
+    parent_value = request.form.get('parent_value', '').strip()
+    value = request.form.get('value', '').strip()
+    position = request.form.get('position', '').strip()
+
+    if not parent_value or not value:
+        return jsonify({
+            'success': False,
+            'message': 'Please enter both the parent and child values.'
+        })
+
+    parent = binary_tree.search(binary_tree.root, parent_value)
+
+    if parent is None:
+        return jsonify({
+            'success': False,
+            'message': 'Parent node not found.'
+        })
+
+    if position == 'left':
+        binary_tree.insert_left(parent, value)
+
+    elif position == 'right':
+        binary_tree.insert_right(parent, value)
+
+    else:
+        return jsonify({
+            'success': False,
+            'message': 'Invalid insertion position.'
+        })
+
+    return jsonify({
+        'success': True,
+        'tree': binary_tree_to_dict(binary_tree.root)
+    })
+
+
+@app.route('/works/binary-tree/traversal', methods=['POST'])
+def binary_tree_traversal():
+    traversal_type = request.form.get('type', '').strip()
+
+    if binary_tree.root is None:
+        return jsonify({
+            'success': False,
+            'message': 'The binary tree is empty.'
+        })
+
+    if traversal_type == 'preorder':
+        result = binary_tree.preorder_traversal(
+            binary_tree.root, ''
+        )
+
+    elif traversal_type == 'inorder':
+        result = binary_tree.inorder_traversal(
+            binary_tree.root, ''
+        )
+
+    elif traversal_type == 'postorder':
+        result = binary_tree.postorder_traversal(
+            binary_tree.root, ''
+        )
+
+    else:
+        return jsonify({
+            'success': False,
+            'message': 'Invalid traversal type.'
+        })
+
+    return jsonify({
+        'success': True,
+        'result': result.strip()
+    })
+
+
+@app.route('/works/binary-tree/search', methods=['POST'])
+def binary_tree_search():
+    value = request.form.get('value', '').strip()
+
+    if not value:
+        return jsonify({
+            'success': False,
+            'message': 'Please enter a value to search.'
+        })
+
+    result = binary_tree.search(binary_tree.root, value)
+
+    if result:
+        return jsonify({
+            'success': True,
+            'message': f'Node "{value}" was found.'
+        })
+
+    return jsonify({
+        'success': False,
+        'message': f'Node "{value}" was not found.'
+    })
+
+
+@app.route('/works/binary-tree/delete', methods=['POST'])
+def binary_tree_delete():
+    value = request.form.get('value', '').strip()
+
+    if not value:
+        return jsonify({
+            'success': False,
+            'message': 'Please enter a value to delete.'
+        })
+
+    if binary_tree.search(binary_tree.root, value) is None:
+        return jsonify({
+            'success': False,
+            'message': 'Node not found.'
+        })
+
+    binary_tree.root = binary_tree.delete_node(
+        binary_tree.root, value
+    )
+
+    return jsonify({
+        'success': True,
+        'tree': binary_tree_to_dict(binary_tree.root)
+    })
+
+
+@app.route('/works/binary-tree/clear', methods=['POST'])
+def binary_tree_clear():
+    binary_tree.root = None
+
+    return jsonify({
+        'success': True,
+        'tree': None
+    })
+
+
+# SORTING ALGORITHMS
 @app.route('/works/sorting', methods=['GET', 'POST'])
 def sorting_page():
     result = None
@@ -256,7 +439,9 @@ def sorting_page():
         selected_algorithm = request.form.get('algorithm', '')
 
         try:
-            original = [int(x.strip()) for x in numbers.split(',')]
+            original = [
+                int(x.strip()) for x in numbers.split(',')
+            ]
 
             if selected_algorithm not in algorithms:
                 error = "Please select a sorting algorithm."
@@ -276,6 +461,7 @@ def sorting_page():
     )
 
 
+# CONTACT
 @app.route('/contact')
 def contact():
     return render_template('contact.html')
