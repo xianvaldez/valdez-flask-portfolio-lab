@@ -98,7 +98,7 @@ Requirements
 
 1. Clone the Repository
 
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/xianvaldez/valdez-flask-portfolio-lab.git
 
 2. Open the Project Folder
 
