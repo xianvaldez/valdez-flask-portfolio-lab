@@ -1,13 +1,36 @@
 {% extends "base.html" %}
-{% block title %}Home - My Portfolio{% endblock %}
+{% block title %}Home - XIAN.DEV{% endblock %}
 
 {% block content %}
-<div class="container hero">
-    <h1>Hello, I'm <span>Xian Alexander C. Valdez</span></h1>
-    <p>
-        Welcome to my personal portfolio web application. I am a Computer Engineering
-        student from Polytechnic University Of The Philippines.
-    </p>
-    <a class="btn" href="{{ url_for('profile') }}">View My Profile</a>
+<div class="container hero home-hero">
+
+    <div class="home-hero-content">
+        <p class="home-eyebrow">WELCOME TO MY PERSONAL ABODE</p>
+
+        <h1>
+            <span>Ad Astra</span>
+            <span class="home-outline">Abyssosque.</span>
+        </h1>
+
+        <p class="home-description">
+            Welcome to my personal abode. Here, I showcase my
+            programming works, projects, and skills. Feel free to
+            explore and learn more about me. Journey Well.
+        </p>
+
+        <a class="btn" href="{{ url_for('profile') }}">
+            View My Profile ↗
+        </a>
+    </div>
+
+    <div class="home-hero-mark">
+        <img src="{{ url_for('static', filename='images/tacet_mark.png') }}"
+             alt="Tacet Mark">
+    </div>
+
 </div>
+{% endblock %}
+
+{% block footer_message %}
+"Beyond the stars, a story awaits."
 {% endblock %}
