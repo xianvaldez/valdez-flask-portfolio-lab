@@ -1,39 +1,81 @@
 {% extends "base.html" %}
-{% block title %}Profile - My Portfolio{% endblock %}
+{% block title %}Profile - XIAN.DEV{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h1>My Profile</h1>
-    <p>This page contains my personal and academic information.</p>
+<div class="container profile-page">
 
-    <div class="card-grid">
-        <div class="card">
-            <h2>About Me</h2>
-            <p>
-                I am a Computer Engineering student who enjoys learning about
-                programming, computers, and modern technology.
-            </p>
-        </div>
-
-        <div class="card">
-            <h2>Education</h2>
-            <p><strong>Course:</strong> Bachelor of Science in Computer Engineering</p>
-            <p><strong>School:</strong> Polytechnic University of the Philippines</p>
-        </div>
-
-        <div class="card">
-            <h2>Skills</h2>
-            <p>Python</p>
-            <p>HTML</p>
-            <p>CSS</p>
-            <p>JavaScript</p>
-            </p>
-        </div>
-
-        <div class="card">
-            <h2>Interests</h2>
-            <p>Programming, computers, web development, technology, and gaming.</p>
-        </div>
+    <div class="profile-heading">
+        <p class="profile-eyebrow">GET TO KNOW ME</p>
+        <h1>About <span>Me.</span></h1>
+        <p class="profile-intro">
+            A Computer Engineering student with a curiosity for
+            programming, technology, and everything in between.
+        </p>
     </div>
+
+    <section class="profile-about">
+        <div class="profile-section-label">
+            <span>01</span>
+            <h2>Introduction</h2>
+        </div>
+
+        <div class="profile-about-content">
+            <h3>Learning, creating, and discovering.</h3>
+            <p>
+                I am Xian Alexander C. Valdez, a Computer Engineering student who enjoys learning
+                about programming, computers, and modern technology.
+                I am continuously exploring new concepts and developing
+                my skills through academic activities and personal projects.
+            </p>
+        </div>
+    </section>
+
+    <section class="profile-details">
+
+        <div class="profile-card">
+            <p class="profile-card-number">02 / EDUCATION</p>
+            <h2>Academic Background</h2>
+
+            <div class="profile-info">
+                <span>COURSE</span>
+                <p>Bachelor of Science in Computer Engineering</p>
+            </div>
+
+            <div class="profile-info">
+                <span>INSTITUTION</span>
+                <p>Polytechnic University of the Philippines</p>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <p class="profile-card-number">03 / SKILLS</p>
+            <h2>Technical Skills</h2>
+
+            <div class="profile-skills">
+                <span>Python</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+        </div>
+
+        <div class="profile-card profile-interests">
+            <p class="profile-card-number">04 / INTERESTS</p>
+            <h2>Things I Enjoy</h2>
+            <p>
+                Programming, Animes, Mangas, and Gaming.
+            </p>
+        </div>
+
+    </section>
+
+    <div class="profile-closing">
+        <p>ALWAYS LEARNING. ALWAYS MOVING FORWARD.</p>
+    </div>
+
 </div>
+{% endblock %}
+
+{% block footer_message %}
+"The world is full of lost ballads waiting to be rediscovered."
 {% endblock %}
