@@ -1,39 +1,151 @@
 {% extends "base.html" %}
+{% block title %}Stack - XIAN.DEV{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h1>Stack Implementation</h1>
-    <p>A stack follows LIFO: Last In, First Out.</p>
+<div class="container calculator-page stack-page">
 
-    <form action="{{ url_for('stack_push') }}" method="POST">
-        <input
-            type="text"
-            name="data"
-            placeholder="Enter an element"
-            required
-        >
-        <button type="submit">Push</button>
-    </form>
+    <div class="calculator-heading">
+        <p class="calculator-eyebrow">DATA STRUCTURES / 02</p>
+        <h1>Stack <span>Implementation.</span></h1>
+        <p class="calculator-description">
+            Explore the Last In, First Out (LIFO) principle.
+            Push elements onto the stack and pop them from the top.
+        </p>
+    </div>
 
-    <form action="{{ url_for('stack_pop') }}" method="POST">
-        <button type="submit">Pop</button>
-    </form>
+    <div class="stack-layout">
 
-    <h2>Stack (Top to Bottom)</h2>
+        <div class="calculator-card stack-controls">
+            <div class="calculator-card-heading">
+                <div>
+                    <p class="calculator-label">STACK OPERATIONS</p>
+                    <h2>Manage Elements</h2>
+                </div>
+                <span class="calculator-number">01</span>
+            </div>
 
-    {% if values %}
-        <ul>
-            {% for value in values %}
-                <li>
-                    {% if loop.first %}Top → {% endif %}
-                    {{ value }}
-                </li>
-            {% endfor %}
-        </ul>
+            <form action="{{ url_for('stack_push') }}" method="POST"
+                  class="calculator-form">
+                <label for="data">Element Value</label>
 
-        <p>Top element: {{ top }}</p>
-    {% else %}
-        <p>Stack is empty.</p>
-    {% endif %}
+                <div class="calculator-input-wrapper">
+                    <input
+                        type="text"
+                        id="data"
+                        name="data"
+                        placeholder="Enter an element"
+                        required
+                    >
+                </div>
+
+                <button class="calculator-button" type="submit">
+                    Push Element <span>↑</span>
+                </button>
+            </form>
+
+            <div class="stack-operation-divider">
+                <span>OR</span>
+            </div>
+
+            <form action="{{ url_for('stack_pop') }}" method="POST">
+                <button class="stack-pop-button" type="submit">
+                    Pop Element <span>↓</span>
+                </button>
+            </form>
+
+            <div class="stack-rule">
+                <span class="calculator-label">STACK PRINCIPLE</span>
+                <h3>LIFO</h3>
+                <p>Last In, First Out</p>
+                <p class="stack-rule-description">
+                    The most recently added element is the first
+                    one to be removed.
+                </p>
+            </div>
+        </div>
+
+        <div class="calculator-card stack-visual">
+            <div class="calculator-card-heading">
+                <div>
+                    <p class="calculator-label">VISUAL REPRESENTATION</p>
+                    <h2>Stack Structure</h2>
+                </div>
+                <span class="calculator-number">02</span>
+            </div>
+
+            <div class="stack-status">
+                <span class="status-indicator"></span>
+                <span>STACK CONTENTS</span>
+            </div>
+
+            <div class="stack-container">
+                {% if values %}
+                    <div class="stack-top-label">TOP</div>
+
+                    <div class="stack-elements">
+                        {% for value in values %}
+                        <div class="stack-element {% if loop.first %}stack-element-top{% endif %}">
+                            {% if loop.first %}
+                                <span class="stack-element-indicator">TOP →</span>
+                            {% endif %}
+                            <span>{{ value }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="stack-bottom"></div>
+                    <p class="stack-bottom-label">BOTTOM</p>
+                {% else %}
+                    <div class="stack-empty">
+                        <span>▤</span>
+                        <p>Stack is currently empty.</p>
+                        <small>Push an element to get started.</small>
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if values %}
+            <div class="stack-top-info">
+                <span>TOP ELEMENT</span>
+                <strong>{{ top }}</strong>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="stack-info">
+        <span class="calculator-label">HOW IT WORKS</span>
+        <h2>Understanding Stack Operations</h2>
+
+        <div class="stack-info-grid">
+            <div>
+                <span class="info-number">01</span>
+                <h3>Push</h3>
+                <p>Adds a new element to the top of the stack.</p>
+            </div>
+
+            <div>
+                <span class="info-number">02</span>
+                <h3>Pop</h3>
+                <p>Removes the topmost element from the stack.</p>
+            </div>
+
+            <div>
+                <span class="info-number">03</span>
+                <h3>Peek</h3>
+                <p>Checks the top element without removing it.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="calculator-closing">
+        <p>LEARN. ORGANIZE. DISCOVER.</p>
+    </div>
+
 </div>
+{% endblock %}
+
+{% block footer_message %}
+"The journey is the destination."
 {% endblock %}
