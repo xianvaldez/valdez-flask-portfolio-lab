@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Visualizer</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="array-inputs">
+                <div class="control-group">
+                    <label for="a_size">Array Size:</label>
+                    <input
+                        id="a_size"
+                        type="number"
+                        min="5"
+                        max="150"
+                        step="1"
+                        value="80"
+                    >
+                </div>
+
+                <div class="control-group">
+                    <label for="a_speed">Algorithm Speed:</label>
+                    <select id="a_speed">
+                        <option value="1">1 - Slowest</option>
+                        <option value="2">2 - Slow</option>
+                        <option value="3">3 - Normal</option>
+                        <option value="4" selected>4 - Fast</option>
+                        <option value="5">5 - Fastest</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="header_right">
+                <p class="nav-heading">Sorting Visualizer</p>
+
+                <div class="algos">
+                    <button type="button">Bubble</button>
+                    <button type="button">Selection</button>
+                    <button type="button">Insertion</button>
+                    <button type="button">Merge</button>
+                    <button type="button">Quick</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section>
+        <div id="array_container"></div>
+    </section>
+
+    <footer></footer>
+
+    <script src="./scripts/main.js"></script>
+    <script src="./scripts/visualizations.js"></script>
+    <script src="./scripts/bubble_sort.js"></script>
+    <script src="./scripts/selection_sort.js"></script>
+    <script src="./scripts/insertion_sort.js"></script>
+    <script src="./scripts/merge_sort.js"></script>
+    <script src="./scripts/quick_sort.js"></script>
+</body>
+</html>
