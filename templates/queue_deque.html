@@ -1,72 +1,224 @@
 {% extends "base.html" %}
-{% block title %}Queue and Deque - My Portfolio{% endblock %}
+{% block title %}Queue and Deque - XIAN.DEV{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h1>Queue and Deque Implementation</h1>
-    <p>Both data structures are implemented using a Linked List.</p>
+<div class="container calculator-page queue-deque-page">
 
-    <div class="card">
-        <h2>Queue (FIFO)</h2>
-        <p>First In, First Out</p>
-
-        <form action="{{ url_for('queue_enqueue') }}" method="POST">
-            <input type="text" name="data"
-                   placeholder="Enter a value" required>
-            <button class="btn" type="submit">Enqueue</button>
-        </form>
-
-        <form action="{{ url_for('queue_dequeue') }}" method="POST">
-            <button class="btn" type="submit">Dequeue</button>
-        </form>
-
-        <h3>Queue Elements</h3>
-        <p>Front → Rear</p>
-
-        {% if queue_values %}
-            <p>{{ queue_values | join(' → ') }}</p>
-            <p><strong>Front:</strong> {{ queue_front }}</p>
-        {% else %}
-            <p>Queue is empty.</p>
-        {% endif %}
+    <div class="calculator-heading">
+        <p class="calculator-eyebrow">DATA STRUCTURES / 04</p>
+        <h1>Queue <span>& Deque.</span></h1>
+        <p class="calculator-description">
+            Explore two fundamental linear data structures
+            implemented using linked lists. Manage elements
+            through different insertion and removal operations.
+        </p>
     </div>
 
-    <div class="card">
-        <h2>Deque (Double-Ended Queue)</h2>
-        <p>Elements can be added or removed from either end.</p>
+    <div class="queue-deque-grid">
 
-        <form action="{{ url_for('deque_add_front') }}" method="POST">
-            <input type="text" name="data"
-                   placeholder="Enter a value" required>
-            <button class="btn" type="submit">Add Front</button>
-        </form>
+        <!-- QUEUE -->
+        <section class="calculator-card structure-card">
 
-        <form action="{{ url_for('deque_add_rear') }}" method="POST">
-            <input type="text" name="data"
-                   placeholder="Enter a value" required>
-            <button class="btn" type="submit">Add Rear</button>
-        </form>
+            <div class="calculator-card-heading">
+                <div>
+                    <p class="calculator-label">STRUCTURE / 01</p>
+                    <h2>Queue</h2>
+                    <p class="structure-subtitle">First In, First Out</p>
+                </div>
+                <span class="calculator-number">FIFO</span>
+            </div>
 
-        <form action="{{ url_for('deque_remove_front') }}" method="POST">
-            <button class="btn" type="submit">Remove Front</button>
-        </form>
+            <div class="structure-description">
+                Elements are added at the rear and removed
+                from the front.
+            </div>
 
-        <form action="{{ url_for('deque_remove_rear') }}" method="POST">
-            <button class="btn" type="submit">Remove Rear</button>
-        </form>
+            <div class="structure-visual">
+                <div class="structure-direction">
+                    <span>FRONT</span>
+                    <span>REAR</span>
+                </div>
 
-        <h3>Deque Elements</h3>
-        <p>Front → Rear</p>
+                <div class="queue-elements">
+                    {% if queue_values %}
+                        {% for value in queue_values %}
+                        <div class="queue-element">
+                            {{ value }}
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="structure-empty">Queue is empty.</p>
+                    {% endif %}
+                </div>
 
-        {% if deque_values %}
-            <p>{{ deque_values | join(' ⇄ ') }}</p>
-        {% else %}
-            <p>Deque is empty.</p>
-        {% endif %}
+                {% if queue_values %}
+                <div class="structure-count">
+                    {{ queue_values | length }} ELEMENT(S)
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="structure-operations">
+                <p class="calculator-label">QUEUE OPERATIONS</p>
+
+                <form action="{{ url_for('queue_enqueue') }}" method="POST">
+                    <label for="queue-data">Element Value</label>
+                    <div class="operation-input">
+                        <input
+                            type="text"
+                            id="queue-data"
+                            name="data"
+                            placeholder="Enter a value"
+                            required
+                        >
+                        <button type="submit">Enqueue ↗</button>
+                    </div>
+                </form>
+
+                <form action="{{ url_for('queue_dequeue') }}" method="POST">
+                    <button class="structure-remove-button" type="submit">
+                        Dequeue <span>↓</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="structure-info">
+                <span>FRONT ELEMENT</span>
+                <strong>
+                    {% if queue_values %}
+                        {{ queue_front }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </strong>
+            </div>
+
+        </section>
+
+        <!-- DEQUE -->
+        <section class="calculator-card structure-card">
+
+            <div class="calculator-card-heading">
+                <div>
+                    <p class="calculator-label">STRUCTURE / 02</p>
+                    <h2>Deque</h2>
+                    <p class="structure-subtitle">Double-Ended Queue</p>
+                </div>
+                <span class="calculator-number">DEQ</span>
+            </div>
+
+            <div class="structure-description">
+                Elements can be inserted or removed from
+                either the front or rear.
+            </div>
+
+            <div class="structure-visual">
+                <div class="structure-direction">
+                    <span>FRONT</span>
+                    <span>REAR</span>
+                </div>
+
+                <div class="deque-elements">
+                    {% if deque_values %}
+                        {% for value in deque_values %}
+                        <div class="deque-element">
+                            {{ value }}
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="structure-empty">Deque is empty.</p>
+                    {% endif %}
+                </div>
+
+                {% if deque_values %}
+                <div class="structure-count">
+                    {{ deque_values | length }} ELEMENT(S)
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="structure-operations">
+                <p class="calculator-label">DEQUE OPERATIONS</p>
+
+                <form action="{{ url_for('deque_add_front') }}" method="POST">
+                    <label for="deque-front-data">Add to Front</label>
+                    <div class="operation-input">
+                        <input
+                            type="text"
+                            id="deque-front-data"
+                            name="data"
+                            placeholder="Enter a value"
+                            required
+                        >
+                        <button type="submit">Add Front ↗</button>
+                    </div>
+                </form>
+
+                <form action="{{ url_for('deque_add_rear') }}" method="POST">
+                    <label for="deque-rear-data">Add to Rear</label>
+                    <div class="operation-input">
+                        <input
+                            type="text"
+                            id="deque-rear-data"
+                            name="data"
+                            placeholder="Enter a value"
+                            required
+                        >
+                        <button type="submit">Add Rear ↗</button>
+                    </div>
+                </form>
+
+                <div class="deque-remove-grid">
+                    <form action="{{ url_for('deque_remove_front') }}" method="POST">
+                        <button class="structure-remove-button" type="submit">
+                            Remove Front
+                        </button>
+                    </form>
+
+                    <form action="{{ url_for('deque_remove_rear') }}" method="POST">
+                        <button class="structure-remove-button" type="submit">
+                            Remove Rear
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </section>
+
     </div>
 
-    <a class="btn" href="{{ url_for('works') }}">
-        Back to Programming Works
-    </a>
+    <div class="queue-deque-info">
+        <p class="calculator-label">COMPARISON</p>
+        <h2>Queue vs. Deque</h2>
+
+        <div class="comparison-grid">
+            <div>
+                <span class="info-number">01</span>
+                <h3>Queue</h3>
+                <p>
+                    Insertion happens at the rear, while removal
+                    happens at the front.
+                </p>
+            </div>
+
+            <div>
+                <span class="info-number">02</span>
+                <h3>Deque</h3>
+                <p>
+                    Insertion and removal can happen at both
+                    the front and rear.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="calculator-closing">
+        <p>LEARN. ORGANIZE. DISCOVER.</p>
+    </div>
+
 </div>
+{% endblock %}
+
+{% block footer_message %}
+"The journey is the destination."
 {% endblock %}
