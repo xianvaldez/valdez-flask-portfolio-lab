@@ -1,0 +1,539 @@
+{% extends "base.html" %}
+{% block title %}Binary Tree - XIAN.DEV{% endblock %}
+
+{% block content %}
+<div class="container calculator-page binary-tree-page">
+
+    <!-- PAGE HEADING -->
+    <div class="calculator-heading">
+        <p class="calculator-eyebrow">DATA STRUCTURES / 06</p>
+        <h1>Binary <span>Tree.</span></h1>
+        <p class="calculator-description">
+            Build and explore a binary tree through node insertion,
+            deletion, searching, and traversal operations.
+        </p>
+    </div>
+
+    <!-- TREE VISUALIZATION -->
+    <section class="binary-tree-panel">
+        <div class="binary-section-heading">
+            <div>
+                <p class="calculator-label">TREE STRUCTURE</p>
+                <h2>Visualization</h2>
+            </div>
+            <span class="calculator-number">01 / 03</span>
+        </div>
+
+        <div id="treeDisplay" class="tree-display">
+            <p class="empty-tree">No tree created yet.</p>
+        </div>
+
+        <div class="tree-display-footer">
+            <span>ROOT → LEAVES</span>
+            <button class="tree-clear-button" id="clearButton" type="button">
+                Clear Tree <span>×</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- TREE OPERATIONS -->
+    <div class="binary-section-heading operations-heading">
+        <div>
+            <p class="calculator-label">MANAGE YOUR TREE</p>
+            <h2>Node Operations</h2>
+        </div>
+        <span class="calculator-number">02 / 03</span>
+    </div>
+
+    <div class="binary-operations-grid">
+
+        <!-- SET ROOT -->
+        <section class="binary-operation-card">
+            <div class="binary-operation-number">01</div>
+            <p class="calculator-label">INITIALIZATION</p>
+            <h3>Set Root Node</h3>
+            <p class="binary-operation-description">
+                Create the starting node of your binary tree.
+            </p>
+
+            <form id="rootForm">
+                <label for="rootValue">Root Value</label>
+                <input
+                    type="text"
+                    id="rootValue"
+                    name="value"
+                    placeholder="Enter root value"
+                    required
+                >
+                <button class="binary-action-button" type="submit">
+                    Set Root <span>↗</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- INSERT NODE -->
+        <section class="binary-operation-card">
+            <div class="binary-operation-number">02</div>
+            <p class="calculator-label">NODE MANAGEMENT</p>
+            <h3>Insert Node</h3>
+            <p class="binary-operation-description">
+                Add a new node to the left or right of an existing parent.
+            </p>
+
+            <form id="insertForm">
+                <label for="parentValue">Parent Node</label>
+                <input
+                    type="text"
+                    id="parentValue"
+                    name="parent_value"
+                    placeholder="Enter parent value"
+                    required
+                >
+
+                <label for="nodeValue">New Node Value</label>
+                <input
+                    type="text"
+                    id="nodeValue"
+                    name="value"
+                    placeholder="Enter new node value"
+                    required
+                >
+
+                <label for="position">Insertion Position</label>
+                <select id="position" name="position" required>
+                    <option value="left">Left Child</option>
+                    <option value="right">Right Child</option>
+                </select>
+
+                <button class="binary-action-button" type="submit">
+                    Insert Node <span>↗</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- SEARCH NODE -->
+        <section class="binary-operation-card">
+            <div class="binary-operation-number">03</div>
+            <p class="calculator-label">TREE SEARCH</p>
+            <h3>Search Node</h3>
+            <p class="binary-operation-description">
+                Check whether a specific value exists in the tree.
+            </p>
+
+            <form id="searchForm">
+                <label for="searchValue">Node Value</label>
+                <input
+                    type="text"
+                    id="searchValue"
+                    name="value"
+                    placeholder="Enter value to search"
+                    required
+                >
+                <button class="binary-action-button" type="submit">
+                    Search Node <span>↗</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- DELETE NODE -->
+        <section class="binary-operation-card">
+            <div class="binary-operation-number">04</div>
+            <p class="calculator-label">TREE MANAGEMENT</p>
+            <h3>Delete Node</h3>
+            <p class="binary-operation-description">
+                Remove a node with the specified value from the tree.
+            </p>
+
+            <form id="deleteForm">
+                <label for="deleteValue">Node Value</label>
+                <input
+                    type="text"
+                    id="deleteValue"
+                    name="value"
+                    placeholder="Enter value to delete"
+                    required
+                >
+                <button class="binary-action-button" type="submit">
+                    Delete Node <span>↗</span>
+                </button>
+            </form>
+        </section>
+
+    </div>
+
+    <!-- TRAVERSALS -->
+    <section class="binary-traversal-panel">
+        <div class="binary-section-heading">
+            <div>
+                <p class="calculator-label">TREE ALGORITHMS</p>
+                <h2>Tree Traversals</h2>
+            </div>
+            <span class="calculator-number">03 / 03</span>
+        </div>
+
+        <p class="binary-operation-description">
+            Choose a traversal method to explore the order in which
+            the nodes of your binary tree are visited.
+        </p>
+
+        <div class="traversal-buttons">
+            <button class="traversal-btn" type="button" data-type="preorder">
+                <span>01</span>
+                Preorder
+            </button>
+
+            <button class="traversal-btn" type="button" data-type="inorder">
+                <span>02</span>
+                Inorder
+            </button>
+
+            <button class="traversal-btn" type="button" data-type="postorder">
+                <span>03</span>
+                Postorder
+            </button>
+        </div>
+
+        <div id="traversalResult" class="traversal-result">
+            <p class="calculator-label">TRAVERSAL OUTPUT</p>
+            <p>Select a traversal method.</p>
+        </div>
+    </section>
+
+    <!-- STATUS MESSAGE -->
+    <div id="message" class="binary-message" style="display: none;"></div>
+
+    <div class="calculator-closing">
+        <p>BUILD. CONNECT. EXPLORE.</p>
+    </div>
+
+</div>
+
+<!-- INITIAL TREE DATA -->
+<script type="application/json" id="initial-tree-data">
+    {{ tree | tojson }}
+</script>
+
+<script>
+const treeDisplay = document.getElementById("treeDisplay");
+const message = document.getElementById("message");
+const traversalResult = document.getElementById("traversalResult");
+
+
+/* SHOW MESSAGE */
+function showMessage(text, success = true) {
+    message.style.display = "block";
+    message.textContent = text;
+
+    message.classList.toggle("message-success", success);
+    message.classList.toggle("message-error", !success);
+}
+
+
+/* SEND REQUEST */
+async function sendRequest(url, formData = null) {
+    const options = {
+        method: "POST"
+    };
+
+    if (formData) {
+        options.body = formData;
+    }
+
+    const response = await fetch(url, options);
+    return await response.json();
+}
+
+
+/* RENDER TREE */
+function renderTree(node) {
+    treeDisplay.innerHTML = "";
+
+    if (!node) {
+        treeDisplay.innerHTML =
+            '<p class="empty-tree">No tree created yet.</p>';
+        return;
+    }
+
+    const rootContainer = document.createElement("div");
+    rootContainer.className = "tree-level";
+
+    rootContainer.appendChild(createNodeElement(node));
+    treeDisplay.appendChild(rootContainer);
+
+    requestAnimationFrame(() => {
+        drawTreeConnections();
+    });
+}
+
+
+/* CREATE NODE ELEMENT */
+function createNodeElement(node) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "tree-node-wrapper";
+
+    const circle = document.createElement("div");
+    circle.className = "tree-node";
+    circle.textContent = node.value;
+
+    wrapper.appendChild(circle);
+
+    if (node.left || node.right) {
+        const children = document.createElement("div");
+        children.className = "tree-children";
+
+        if (node.left) {
+            const leftChild = document.createElement("div");
+            leftChild.className = "tree-child";
+            leftChild.appendChild(createNodeElement(node.left));
+            children.appendChild(leftChild);
+        }
+
+        if (node.right) {
+            const rightChild = document.createElement("div");
+            rightChild.className = "tree-child";
+            rightChild.appendChild(createNodeElement(node.right));
+            children.appendChild(rightChild);
+        }
+
+        const svg = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "svg"
+        );
+
+        svg.classList.add("tree-connector");
+
+        wrapper.appendChild(svg);
+        wrapper.appendChild(children);
+    }
+
+    return wrapper;
+}
+
+
+/* DRAW TREE CONNECTIONS */
+function drawTreeConnections() {
+    const connectors = treeDisplay.querySelectorAll(".tree-connector");
+
+    connectors.forEach(svg => {
+        const children = svg.nextElementSibling;
+
+        if (!children) {
+            return;
+        }
+
+        const childNodes = children.children;
+        const width = children.offsetWidth;
+        const height = 35;
+
+        svg.innerHTML = "";
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        svg.setAttribute("preserveAspectRatio", "none");
+
+        const parentCenter = width / 2;
+
+        Array.from(childNodes).forEach(child => {
+            const childCenter =
+                child.offsetLeft + child.offsetWidth / 2;
+
+            const line = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "line"
+            );
+
+            line.setAttribute("x1", parentCenter);
+            line.setAttribute("y1", 0);
+            line.setAttribute("x2", childCenter);
+            line.setAttribute("y2", height);
+
+            svg.appendChild(line);
+        });
+    });
+}
+
+
+/* SET ROOT */
+document.getElementById("rootForm").addEventListener(
+    "submit",
+    async function(e) {
+        e.preventDefault();
+
+        const formData = new FormData(this);
+
+        try {
+            const data = await sendRequest(
+                "{{ url_for('binary_tree_set_root') }}",
+                formData
+            );
+
+            if (data.success) {
+                renderTree(data.tree);
+                showMessage("Root node created successfully.");
+                this.reset();
+            } else {
+                showMessage(data.message, false);
+            }
+        } catch (error) {
+            showMessage("Something went wrong.", false);
+        }
+    }
+);
+
+
+/* INSERT NODE */
+document.getElementById("insertForm").addEventListener(
+    "submit",
+    async function(e) {
+        e.preventDefault();
+
+        const formData = new FormData(this);
+
+        try {
+            const data = await sendRequest(
+                "{{ url_for('binary_tree_insert') }}",
+                formData
+            );
+
+            if (data.success) {
+                renderTree(data.tree);
+                showMessage("Node inserted successfully.");
+                this.reset();
+            } else {
+                showMessage(data.message, false);
+            }
+        } catch (error) {
+            showMessage("Something went wrong.", false);
+        }
+    }
+);
+
+
+/* SEARCH NODE */
+document.getElementById("searchForm").addEventListener(
+    "submit",
+    async function(e) {
+        e.preventDefault();
+
+        const formData = new FormData(this);
+
+        try {
+            const data = await sendRequest(
+                "{{ url_for('binary_tree_search') }}",
+                formData
+            );
+
+            showMessage(data.message, data.success);
+        } catch (error) {
+            showMessage("Something went wrong.", false);
+        }
+    }
+);
+
+
+/* DELETE NODE */
+document.getElementById("deleteForm").addEventListener(
+    "submit",
+    async function(e) {
+        e.preventDefault();
+
+        const formData = new FormData(this);
+
+        try {
+            const data = await sendRequest(
+                "{{ url_for('binary_tree_delete') }}",
+                formData
+            );
+
+            if (data.success) {
+                renderTree(data.tree);
+                showMessage("Node deleted successfully.");
+                this.reset();
+            } else {
+                showMessage(data.message, false);
+            }
+        } catch (error) {
+            showMessage("Something went wrong.", false);
+        }
+    }
+);
+
+
+/* CLEAR TREE */
+document.getElementById("clearButton").addEventListener(
+    "click",
+    async function() {
+        try {
+            const data = await sendRequest(
+                "{{ url_for('binary_tree_clear') }}"
+            );
+
+            if (data.success) {
+                renderTree(data.tree);
+
+                traversalResult.innerHTML =
+                    '<p class="calculator-label">TRAVERSAL OUTPUT</p>' +
+                    "<p>Select a traversal method.</p>";
+
+                showMessage("Binary tree cleared successfully.");
+            }
+        } catch (error) {
+            showMessage("Something went wrong.", false);
+        }
+    }
+);
+
+
+/* TRAVERSALS */
+document.querySelectorAll(".traversal-btn").forEach(button => {
+    button.addEventListener("click", async function() {
+        const formData = new FormData();
+        formData.append("type", this.dataset.type);
+
+        try {
+            const data = await sendRequest(
+                "{{ url_for('binary_tree_traversal') }}",
+                formData
+            );
+
+            if (data.success) {
+                traversalResult.innerHTML = "";
+
+                const heading = document.createElement("p");
+                heading.className = "calculator-label";
+                heading.textContent =
+                    this.textContent.trim() + " Traversal";
+
+                const result = document.createElement("p");
+                result.className = "traversal-output";
+                result.textContent = data.result;
+
+                traversalResult.appendChild(heading);
+                traversalResult.appendChild(result);
+            } else {
+                showMessage(data.message, false);
+            }
+        } catch (error) {
+            showMessage("Something went wrong.", false);
+        }
+    });
+});
+
+
+/* REDRAW CONNECTIONS WHEN WINDOW RESIZES */
+window.addEventListener("resize", () => {
+    requestAnimationFrame(drawTreeConnections);
+});
+
+
+/* LOAD INITIAL TREE */
+const initialTree = JSON.parse(
+    document.getElementById("initial-tree-data").textContent
+);
+
+renderTree(initialTree);
+</script>
+
+{% endblock %}
+
+{% block footer_message %}
+"The journey is the destination."
+{% endblock %}
