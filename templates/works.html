@@ -1,85 +1,136 @@
 {% extends "base.html" %}
-{% block title %}Works - My Portfolio{% endblock %}
+{% block title %}Works - XIAN.DEV{% endblock %}
 
 {% block content %}
-<div class="container">
-    <h1>Programming Works</h1>
-    <p>Some of my programming exercises implemented using Flask.</p>
+<div class="container works-page">
 
-    <div class="card-grid">
+    <!-- PAGE HEADING -->
+    <div class="works-heading">
+        <p class="works-eyebrow">EXPLORE MY PROJECTS</p>
 
-        <div class="card">
-            <h2>Convert to Uppercase</h2>
-            <form method="POST">
-                <label>Enter a string:</label>
-                <input type="text" name="inputString" required>
-                <button class="btn" type="submit">Convert</button>
-            </form>
+        <h1>My <span>Works.</span></h1>
 
-            {% if result is not none %}
-            <div class="result">
-                <strong>Result:</strong> {{ result }}
-            </div>
-            {% endif %}
-        </div>
-
-        <div class="card">
-            <h2>Area of Circle</h2>
-            <p>Calculate the area using the radius.</p>
-            <a class="btn" href="{{ url_for('acircle') }}">
-                Open Calculator
-            </a>
-        </div>
-
-        <div class="card">
-            <h2>Area of Triangle</h2>
-            <p>Calculate the area using base and height.</p>
-            <a class="btn" href="{{ url_for('atriangle') }}">
-                Open Calculator
-            </a>
-        </div>
-
-        <div class="card">
-            <h2>Linked List</h2>
-            <p>Insert values at the beginning or end of a linked list.</p>
-            <a class="btn" href="{{ url_for('linked_list_page') }}">
-                Open Linked List
-            </a>
-        </div>
-
-        <div class="card">
-            <h2>Stack Implementation</h2>
-            <p>Practice the Last In, First Out (LIFO) data structure using push and pop operations.</p>
-            <a class="btn" href="{{ url_for('stack_page') }}">
-                Open Stack
-            </a>
-        </div>
-
-        <div class="card">
-            <h2>Infix to Postfix</h2>
-            <p>Convert mathematical expressions using a stack and operator precedence.</p>
-            <a class="btn" href="{{ url_for('infix_postfix_page') }}">
-                Open Converter
-            </a>
-        </div>
-
-        <div class="card">
-            <h2>Queue and Deque</h2>
-            <p>Implement FIFO and double-ended queue operations using a linked list.</p>
-            <a class="btn" href="{{ url_for('queue_deque_page') }}">
-                Open Queue and Deque
-            </a>
-        </div>
-
-        
-        <div class="card">
-            <h2>Sorting Algorithms</h2>
-            <p>Implement Bubble, Selection, Insertion, Merge, and Quick Sort.</p>
-            <a class="btn" href="{{ url_for('sorting_page') }}">
-                Open Sorting Algorithms
-            </a>
-        </div>
-
+        <p class="works-intro">
+            A collection of programming exercises, algorithms, and
+            interactive applications developed throughout my learning journey.
+        </p>
     </div>
+
+    <!-- PROJECT COLLECTION -->
+    <section class="works-section">
+
+        <div class="works-section-heading">
+            <span>01</span>
+            <h2>Programming Projects</h2>
+            <p>09 PROJECTS</p>
+        </div>
+
+        <div class="works-grid">
+
+            <div class="works-card">
+                <span class="works-number">01 / STRING</span>
+                <h3>Convert to Uppercase</h3>
+                <p>Transform lowercase and mixed-case text into uppercase characters.</p>
+
+                <form method="POST" class="works-form">
+                    <label for="inputString">ENTER A STRING</label>
+                    <input type="text" id="inputString" name="inputString"
+                           placeholder="Type something..." required>
+                    <button class="works-button" type="submit">
+                        Convert <span>↗</span>
+                    </button>
+                </form>
+
+                {% if result is not none %}
+                <div class="works-result">
+                    <span>CONVERSION RESULT</span>
+                    <strong>{{ result }}</strong>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="works-card">
+                <span class="works-number">02 / GEOMETRY</span>
+                <h3>Area of Circle</h3>
+                <p>Calculate the area of a circle using its radius.</p>
+                <a class="works-link" href="{{ url_for('acircle') }}">
+                    Open Calculator <span>↗</span>
+                </a>
+            </div>
+
+            <div class="works-card">
+                <span class="works-number">03 / GEOMETRY</span>
+                <h3>Area of Triangle</h3>
+                <p>Calculate the area of a triangle using its base and height.</p>
+                <a class="works-link" href="{{ url_for('atriangle') }}">
+                    Open Calculator <span>↗</span>
+                </a>
+            </div>
+
+            <div class="works-card">
+                <span class="works-number">04 / DATA STRUCTURE</span>
+                <h3>Linked List</h3>
+                <p>Insert and manage nodes at the beginning or end of a linked list.</p>
+                <a class="works-link" href="{{ url_for('linked_list_page') }}">
+                    Open Linked List <span>↗</span>
+                </a>
+            </div>
+
+            <div class="works-card">
+                <span class="works-number">05 / DATA STRUCTURE</span>
+                <h3>Stack Implementation</h3>
+                <p>Explore the Last In, First Out (LIFO) principle through stack operations.</p>
+                <a class="works-link" href="{{ url_for('stack_page') }}">
+                    Open Stack <span>↗</span>
+                </a>
+            </div>
+
+            <div class="works-card">
+                <span class="works-number">06 / EXPRESSION</span>
+                <h3>Infix to Postfix</h3>
+                <p>Convert mathematical expressions using a stack and operator precedence.</p>
+                <a class="works-link" href="{{ url_for('infix_postfix_page') }}">
+                    Open Converter <span>↗</span>
+                </a>
+            </div>
+
+            <div class="works-card">
+                <span class="works-number">07 / DATA STRUCTURE</span>
+                <h3>Queue and Deque</h3>
+                <p>Explore FIFO and double-ended queue operations using a linked list.</p>
+                <a class="works-link" href="{{ url_for('queue_deque_page') }}">
+                    Open Queue and Deque <span>↗</span>
+                </a>
+            </div>
+
+            <div class="works-card">
+                <span class="works-number">08 / ALGORITHMS</span>
+                <h3>Sorting Algorithms</h3>
+                <p>Visualize Bubble, Selection, Insertion, Merge, and Quick Sort using your own numbers.</p>
+                <a class="works-link" href="{{ url_for('sorting_page') }}">
+                    Open Sorting Visualizer <span>↗</span>
+                </a>
+            </div>
+
+            <div class="works-card">
+                <span class="works-number">09 / DATA STRUCTURE</span>
+                <h3>Binary Tree</h3>
+                <p>Create and manage a binary tree with insertion, deletion, searching, and traversal.</p>
+                <a class="works-link" href="{{ url_for('binary_tree_page') }}">
+                    Open Binary Tree <span>↗</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="works-closing">
+        <p>LEARN. BUILD. DISCOVER.</p>
+    </div>
+
 </div>
+{% endblock %}
+
+{% block footer_message %}
+"A world of possibilities lies ahead."
 {% endblock %}
