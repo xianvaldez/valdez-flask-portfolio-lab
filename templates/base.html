@@ -9,12 +9,11 @@
 <body>
 
 <nav class="navbar">
-    <div class="logo">My Portfolio</div>
+    <div class="logo">ゼアン</div>
     <ul class="nav-links">
         <li><a href="{{ url_for('index') }}">Home</a></li>
         <li><a href="{{ url_for('profile') }}">Profile</a></li>
         <li><a href="{{ url_for('works') }}">Works</a></li>
-        <li><a href="{{ url_for('linked_list_page') }}">Linked List</a></li>
         <li><a href="{{ url_for('contact') }}">Contact</a></li>
     </ul>
 </nav>
@@ -22,7 +21,7 @@
 {% block content %}{% endblock %}
 
 <footer>
-    <p>My Personal Portfolio | Flask Web Application</p>
+    <p>{% block footer_message %}XIAN.DEV | Personal Portfolio{% endblock %}</p>
 </footer>
 
 </body>
